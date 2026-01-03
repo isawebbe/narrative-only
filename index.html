@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redemption Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Score Display -->
+        <div id="score-display" class="score-display">
+            <div>Redemption: <span id="redemption-rate">50</span>%</div>
+            <div>Round: <span id="round-display">1</span>/38</div>
+        </div>
+        
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen">
+            <h1>Redemption Game</h1>
+            <button id="start-btn" class="btn">Begin Your Journey</button>
+        </div>
+
+        <!-- Narrative Screen -->
+        <div id="narrative-screen" class="screen hidden">
+            <div id="narrative-text" class="text-display"></div>
+            <button id="next-narrative" class="btn">Continue</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="game-text" class="text-display"></div>
+            <div id="options-container">
+                <!-- Options will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="gameContent.js"></script>
+    <script src="game.js"></script>
+    <style>
+        .continue-btn {
+            margin-top: 1rem;
+            background-color: #28a745;
+        }
+        .continue-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,266 @@
+/* Base Styles */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+:root {
+    --primary-color: #333333;
+    --secondary-color: #666666;
+    --accent-color: #999999;
+    --text-color: #333333;
+    --bg-color: #ffffff;
+    --card-bg: transparent;
+    --shadow: none;
+    --border-color: #dddddd;
+    --hover-bg: #f0f0f0;
+    --active-bg: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+#game-container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 1000px; /* Even wider max-width */
+    min-height: 500px;
+    padding: 2.5rem 4rem; /* More horizontal padding */
+    position: relative;
+    margin: 0 auto; /* Center the container */
+    /* Ensure consistent spacing */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Score Display */
+.score-display {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-display div {
+    margin: 5px 0;
+    display: flex;
+    justify-content: space-between;
+    min-width: 160px;
+}
+
+#redemption-rate {
+    font-weight: bold;
+    color: #555555;
+    margin-left: 10px;
+}
+
+#round-display {
+    font-weight: bold;
+    color: #888888;
+    margin-left: 10px;
+}
+
+/* Make sure score display is visible on top of other elements */
+#score-display {
+    z-index: 1000;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 100%;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.text-display {
+    background-color: transparent;
+    padding: 0.5rem 3rem; /* More horizontal padding */
+    margin: 1.5rem 0; /* Keep vertical margins */
+    text-align: left;
+    line-height: 1.7; /* Slightly reduced line height */
+    font-size: 0.95rem; /* Slightly smaller font */
+    color: var(--text-color);
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 150px; /* Reserve space for the text */
+}
+
+.btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 2rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0.5rem;
+    min-width: 150px;
+}
+
+#next-narrative,
+#next-narrative.btn,
+#next-narrative.btn:hover,
+#next-narrative.btn:active,
+.continue-btn,
+.continue-btn.btn,
+.continue-btn.btn:hover,
+.continue-btn.btn:active {
+    background-color: #888888 !important; /* Force gray background */
+    border-color: #666666 !important; /* Darker border for better visibility */
+    color: white !important; /* Ensure text is readable */
+}
+
+.btn:hover {
+    background-color: #777777; /* Slightly darker gray on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#next-narrative:hover {
+    background-color: #777777; /* Match hover state */
+}
+
+.btn:active {
+    transform: translateY(0);
+    background-color: var(--secondary-color);
+}
+
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem; /* Slightly reduced gap */
+    width: 100%;
+    max-width: 750px; /* Slightly wider options */
+    margin: 0 auto; /* Remove top margin to prevent jumping */
+    padding: 20px 0; /* Add padding instead of margin */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+#options-container.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#options-container.visible {
+    opacity: 1;
+}
+
+.option {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.option.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.option-btn {
+    background-color: #ffffff;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.option-btn:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--accent-color);
+}
+
+.option-btn:active {
+    background-color: var(--active-bg);
+}
+
+#round-display {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-weight: bold;
+    color: #666;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    #game-container {
+        padding: 1rem;
+        min-height: 100vh;
+        border-radius: 0;
+    }
+    
+    .screen {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    #round-display, #score-display {
+        font-size: 0.9rem;
+        top: 0.5rem;
+    }
+}
